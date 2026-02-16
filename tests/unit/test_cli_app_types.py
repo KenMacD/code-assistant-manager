@@ -24,13 +24,30 @@ class TestSupportedAppTypes:
     """Test that each module exposes the correct supported app types."""
 
     def test_skill_valid_app_types(self):
-        """Test skill module supports all 7 app types."""
-        expected = {"claude", "codex", "copilot", "gemini", "droid", "codebuddy", "qwen"}
+        """Test skill module supports all 8 app types."""
+        expected = {
+            "claude",
+            "codebuddy",
+            "codex",
+            "copilot",
+            "droid",
+            "gemini",
+            "opencode",
+            "qwen",
+        }
         assert set(SKILL_APP_TYPES) == expected
 
     def test_agent_valid_app_types(self):
         """Test agent module supports all 7 app types."""
-        expected = {"claude", "codex", "gemini", "droid", "codebuddy", "copilot", "opencode"}
+        expected = {
+            "claude",
+            "codebuddy",
+            "codex",
+            "copilot",
+            "droid",
+            "gemini",
+            "opencode",
+        }
         assert set(AGENT_APP_TYPES) == expected
 
     def test_plugin_valid_app_types(self):
@@ -55,7 +72,16 @@ class TestSkillAppTypeValidation:
             mock_manager.return_value = mock_instance
 
             # Should accept all valid app types
-            for app in ["claude", "codex", "copilot", "gemini", "droid", "codebuddy", "qwen"]:
+            for app in [
+                "claude",
+                "codebuddy",
+                "codex",
+                "copilot",
+                "droid",
+                "gemini",
+                "opencode",
+                "qwen",
+            ]:
                 result = runner.invoke(skill_app, ["install", "test-skill", "-a", app])
                 # Should not fail with "Invalid value" error
                 assert "Invalid value" not in result.output
@@ -102,7 +128,15 @@ class TestAgentAppTypeValidation:
             mock_manager.return_value = mock_instance
 
             # Should accept all valid app types
-            for app in ["claude", "codex", "gemini", "droid", "codebuddy", "copilot", "opencode"]:
+            for app in [
+                "claude",
+                "codebuddy",
+                "codex",
+                "copilot",
+                "droid",
+                "gemini",
+                "opencode",
+            ]:
                 result = runner.invoke(agent_app, ["install", "test-agent", "-a", app])
                 # Should not fail with "Invalid value" error
                 assert "Invalid value" not in result.output

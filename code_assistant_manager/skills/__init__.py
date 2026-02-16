@@ -8,6 +8,7 @@ Skills are downloaded from GitHub repositories and installed to:
 - Gemini: ~/.gemini/skills/
 - Droid: ~/.factory/skills/
 - CodeBuddy: ~/.codebuddy/skills/
+- OpenCode: ~/.config/opencode/skills/
 """
 
 from .base import BaseSkillHandler
@@ -17,6 +18,7 @@ from .codex import CodexSkillHandler
 from .copilot import CopilotSkillHandler
 from .droid import DroidSkillHandler
 from .gemini import GeminiSkillHandler
+from .opencode import OpenCodeSkillHandler
 from .qwen import QwenSkillHandler
 from .models import Skill, SkillRepo
 from .manager import SkillManager, VALID_APP_TYPES
@@ -32,6 +34,7 @@ __all__ = [
     "GeminiSkillHandler",
     "DroidSkillHandler",
     "CodebuddySkillHandler",
+    "OpenCodeSkillHandler",
     "QwenSkillHandler",
     "VALID_APP_TYPES",
 ]
